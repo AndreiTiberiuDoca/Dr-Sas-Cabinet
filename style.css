@@ -279,18 +279,6 @@ svg { display: block; flex-shrink: 0; }
   color: var(--blue);
   font-size: .7rem;
 }
-.google-reviews:not([hidden]) {
-  display: block;
-  margin-top: 1.15rem;
-  border: 1px solid var(--line);
-  border-radius: 1.15rem;
-  overflow: hidden;
-}
-.google-reviews gmp-place-details {
-  display: block;
-  color-scheme: light;
-  --gmp-mat-color-primary: var(--blue);
-}
 .site-footer { background: white; }
 .footer-visit {
   position: relative;
