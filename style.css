@@ -120,7 +120,6 @@ svg { display: block; flex-shrink: 0; }
 .cards { gap: 1rem; margin-top: 1.1rem; }
 .columns-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 .card { padding: 1.5rem; border: 1px solid var(--line); border-radius: 1.25rem; background: white; }
-.card.featured { background: var(--soft); }
 .tile-icon { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: .75rem; background: var(--soft); color: var(--blue); margin-bottom: .85rem; }
 .card p, .reviews-panel p { margin-top: .55rem; }
 .card .button, .soft .intro + .button, .wrap > h2 + .button { margin-top: .8rem; }
@@ -128,7 +127,7 @@ svg { display: block; flex-shrink: 0; }
 .home #servicii .card h3 { font-weight: 600; }
 .home #servicii .card p { max-width: 30ch; }
 .steps { display: grid; gap: .5rem; }
-.reviews-panel { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding: 1.45rem; border-radius: 1.15rem; background: var(--paper); }
+.reviews-panel { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding: 1.45rem; border: 1px solid var(--line); border-radius: 1.15rem; background: white; }
 .google-reviews:not([hidden]) {
   display: block;
   margin-top: 1.15rem;
@@ -144,8 +143,8 @@ svg { display: block; flex-shrink: 0; }
 .reviews-panel h3, .contact-panel h3 { font: 600 1.2rem/1.3 var(--sans); }
 .band, footer { background: var(--navy); color: white; }
 .band .eyebrow { color: var(--pale); }
-.contact-panel { padding: 1.25rem; border-radius: 1rem; background: var(--blue); }
-.contact-panel p { margin: .55rem 0 .7rem; color: white; font-size: .9rem; }
+.contact-panel { padding: 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: white; color: var(--ink); }
+.contact-panel p { margin: .55rem 0 .7rem; color: var(--muted); font-size: .9rem; }
 .cta { padding: 2.6rem 0 3rem; }
 .cta h2 { font-size: clamp(2rem, 3.2vw, 3rem); margin-bottom: .8rem; }
 footer { padding: 1.05rem 0; color: var(--pale); font-size: .8rem; }
@@ -170,8 +169,6 @@ footer { padding: 1.05rem 0; color: var(--pale); font-size: .8rem; }
     transform: translateY(-3px);
     box-shadow: var(--lift-shadow);
   }
-  .contact-panel:hover { color: var(--ink); }
-  .contact-panel:hover p { color: var(--muted); }
   .card:hover, .quick .info-row:hover { border-color: var(--line-strong); }
   .tile-icon {
     box-shadow: inset 0 0 0 1px transparent;
