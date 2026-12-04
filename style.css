@@ -96,7 +96,6 @@ svg { display: block; flex-shrink: 0; }
 .info-row small { color: var(--muted); font-size: .72rem; font-weight: 500; }
 .info-row strong { font-size: .9rem; font-weight: 600; }
 .quick .info-row { border: 1px solid var(--line-strong); }
-.quick a:hover { background: var(--soft); }
 .section { padding-block: clamp(2.65rem, 4.6vw, 4.25rem); }
 .paper { background: var(--paper); }
 .soft, .inner-hero { background: var(--soft); }
@@ -132,16 +131,28 @@ footer { padding: 1.05rem 0; color: var(--pale); font-size: .8rem; }
 @media (hover: hover) and (pointer: fine) {
   .button:hover { transform: translateY(-2px); box-shadow: var(--lift-shadow); }
   .button:active { transform: translateY(1px) scale(.98); box-shadow: none; }
-  .card, .contact-panel, .quick .info-row, .reviews-panel {
+  .card, .quick .info-row, .steps .info-row, .reviews-panel {
     transition: transform .26s var(--ease-out), box-shadow .26s ease, border-color .26s ease, background-color .26s ease;
   }
-  .card:hover, .contact-panel:hover, .quick .info-row:hover, .reviews-panel:hover {
+  .contact-panel { transition: transform .26s var(--ease-out), box-shadow .26s ease; }
+  .card:hover, .contact-panel:hover, .quick .info-row:hover,
+  .steps .info-row:hover, .reviews-panel:hover {
+    background-color: var(--soft);
     transform: translateY(-3px);
     box-shadow: var(--lift-shadow);
   }
+  .contact-panel:hover { color: var(--ink); }
+  .contact-panel:hover p { color: var(--muted); }
   .card:hover, .quick .info-row:hover { border-color: var(--line-strong); }
-  .tile-icon { transition: transform .26s var(--ease-out), background-color .26s ease; }
-  .card:hover .tile-icon { transform: scale(1.08); background: #d3e2f9; }
+  .tile-icon {
+    box-shadow: inset 0 0 0 1px transparent;
+    transition: transform .26s var(--ease-out), background-color .26s ease, box-shadow .26s ease;
+  }
+  .card:hover .tile-icon {
+    transform: scale(1.08);
+    background-color: var(--pale);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
   .hero-media:hover img, .clinic-media:hover img { transform: scale(1.045); }
 }
 
@@ -196,9 +207,9 @@ footer { padding: 1.05rem 0; color: var(--pale); font-size: .8rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .header, .nav-row nav a, .nav-row nav a::after, .button, .card, .contact-panel,
-  .quick .info-row, .reviews-panel, .tile-icon, .hero-media img, .clinic-photo,
+  .quick .info-row, .steps .info-row, .reviews-panel, .tile-icon, .hero-media img, .clinic-photo,
   .js .nav-row nav { transition: none; }
   .button:is(:hover, :active), .card:hover, .contact-panel:hover, .quick .info-row:hover,
-  .reviews-panel:hover, .card:hover .tile-icon, .hero-media:hover img,
+  .steps .info-row:hover, .reviews-panel:hover, .card:hover .tile-icon, .hero-media:hover img,
   .clinic-media:hover img, .js .nav-row nav { transform: none; }
 }
