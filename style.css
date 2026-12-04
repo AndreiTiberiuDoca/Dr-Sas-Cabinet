@@ -54,8 +54,8 @@ svg { display: block; flex-shrink: 0; }
   gap: 1rem;
   min-height: var(--nav-height);
 }
-.brand { display: inline-flex; gap: .625rem; align-items: center; width: fit-content; font: 600 1.32rem/1.12 var(--serif); white-space: nowrap; }
-.brand small { display: block; margin-top: .22rem; color: var(--muted); font: 500 .6rem/1.2 var(--sans); letter-spacing: .075em; text-transform: uppercase; }
+.brand { display: block; width: min(100%, 15rem); }
+.brand img { display: block; width: 100%; height: auto; }
 .nav-row nav {
   display: flex;
   justify-self: center;
