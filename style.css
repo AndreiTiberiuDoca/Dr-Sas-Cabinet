@@ -204,11 +204,45 @@ svg { display: block; flex-shrink: 0; }
 .columns-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 .card { padding: 1.5rem; border: 1px solid var(--line); border-radius: 1.25rem; background: white; }
 .tile-icon { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: .75rem; background: var(--soft); color: var(--blue); margin-bottom: .85rem; }
-.card p, .reviews-panel p { margin-top: .55rem; }
+.card p { margin-top: .55rem; }
 .card .button, .soft .intro + .button, .wrap > h2 + .button { margin-top: .8rem; }
 .home #servicii .cards .card { min-height: 13.94rem; }
 .home #servicii .card p { max-width: 30ch; }
-.reviews-panel { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding: 1.45rem; border: 1px solid var(--line); border-radius: 1.15rem; background: white; }
+.review-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  margin-top: 1.5rem;
+}
+.review-card, .review-more {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .9rem;
+  margin: 0;
+}
+.review-stars { color: #885900; letter-spacing: .16em; font-size: 1.075rem; line-height: 1; }
+.review-card blockquote { margin: 0; }
+.review-card blockquote p { margin: 0; font-size: .9375rem; line-height: 1.65; }
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin-top: auto;
+  padding-top: .45rem;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.review-author span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--blue);
+  font-size: .7rem;
+}
+.review-more { justify-content: center; }
+.review-more .button { margin-top: 0; }
 .google-reviews:not([hidden]) {
   display: block;
   margin-top: 1.15rem;
@@ -221,7 +255,6 @@ svg { display: block; flex-shrink: 0; }
   color-scheme: light;
   --gmp-mat-color-primary: var(--blue);
 }
-.reviews-panel h3 { font: 600 1.2rem/1.3 var(--sans); }
 .site-footer { background: white; }
 .footer-visit {
   position: relative;
@@ -300,11 +333,10 @@ svg { display: block; flex-shrink: 0; }
 @media (hover: hover) and (pointer: fine) {
   .button:hover { transform: translateY(-2px); box-shadow: var(--lift-shadow); }
   .button:active { transform: translateY(1px) scale(.98); box-shadow: none; }
-  .card, .quick .info-row, .reviews-panel {
+  .card, .quick .info-row {
     transition: transform .26s var(--ease-out), box-shadow .26s ease, border-color .26s ease, background-color .26s ease;
   }
-  .card:hover, .quick .info-row:hover,
-  .reviews-panel:hover {
+  .card:hover, .quick .info-row:hover {
     background-color: var(--soft);
     transform: translateY(-3px);
     box-shadow: var(--lift-shadow);
@@ -361,7 +393,6 @@ svg { display: block; flex-shrink: 0; }
   .hero-media { height: clamp(17rem, 82vw, 27rem); }
   .hero-media, .clinic-media { border-radius: 1.4rem; }
   .quick { gap: .5rem; margin-top: 1.5rem; }
-  .reviews-panel { align-items: flex-start; flex-direction: column; padding: 1rem; }
   .home #servicii .cards .card { min-height: 12rem; }
   .mobile-call { position: fixed; z-index: 3; inset: auto 0 0; display: block; padding: .55rem 1.25rem max(.55rem, env(safe-area-inset-bottom)); background: white; box-shadow: 0 -.3rem 1rem #1023431a; }
   .mobile-call .button { width: 100%; }
@@ -372,9 +403,9 @@ svg { display: block; flex-shrink: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .header, .nav-row nav a, .nav-row nav a::after, .button, .card,
-  .quick .info-row, .reviews-panel, .tile-icon, .hero-media img, .clinic-photo,
+  .quick .info-row, .tile-icon, .hero-media img, .clinic-photo,
   .js .nav-row nav { transition: none; }
   .button:is(:hover, :active), .card:hover, .quick .info-row:hover,
-  .reviews-panel:hover, .card:hover .tile-icon, .hero-media:hover img,
+  .card:hover .tile-icon, .hero-media:hover img,
   .clinic-media:hover img, .js .nav-row nav { transform: none; }
 }
