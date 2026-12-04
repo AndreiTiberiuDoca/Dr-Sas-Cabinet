@@ -59,8 +59,8 @@ svg { display: block; flex-shrink: 0; }
   transform-origin: left center;
   transition: transform .24s var(--ease-out);
 }
-.nav-row nav a:is(:hover, :focus-visible, [aria-current="page"]) { color: var(--blue); }
-.nav-row nav a:is(:hover, :focus-visible, [aria-current="page"])::after { transform: scaleX(1); }
+.nav-row nav a:is(:hover, :focus-visible, [aria-current]) { color: var(--blue); }
+.nav-row nav a:is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1); }
 .nav-call { justify-self: end; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.125rem; padding: .7rem .92rem; border: 1px solid transparent; border-radius: .75rem; background: var(--blue); color: white; text-align: center; font-size: .9rem; font-weight: 600; line-height: 1.25; transition: background-color .18s ease, transform .22s var(--ease-out), box-shadow .22s ease; }
 .button:hover { background: #10366f; }

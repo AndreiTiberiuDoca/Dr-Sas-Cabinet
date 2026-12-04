@@ -30,3 +30,22 @@ if (header && utilityBar && "IntersectionObserver" in window) {
   });
   utilityObserver.observe(utilityBar);
 }
+
+const servicesLink = navigation.querySelector('a[href="#servicii"]');
+
+if (servicesLink) {
+  const homeLink = navigation.querySelector('a[href="./"]');
+
+  function updateCurrentLink() {
+    if (location.hash === "#servicii") {
+      homeLink.removeAttribute("aria-current");
+      servicesLink.setAttribute("aria-current", "location");
+    } else {
+      servicesLink.removeAttribute("aria-current");
+      homeLink.setAttribute("aria-current", "page");
+    }
+  }
+
+  updateCurrentLink();
+  window.addEventListener("hashchange", updateCurrentLink);
+}
