@@ -2,6 +2,25 @@ const menu = document.querySelector(".menu");
 const navigation = document.querySelector("#navigatie");
 document.documentElement.classList.add("js");
 
+const sectionLinks = navigation.querySelectorAll('a[href^="#"]');
+const sectionAliases = { "#cabinet": "#prima-vizita", "#program": "#contact" };
+
+function updateCurrentSection() {
+  const hash = window.location.hash;
+  const section = sectionAliases[hash] || hash || "#acasa";
+
+  for (const link of sectionLinks) {
+    if (link.hash === section) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  }
+}
+
+updateCurrentSection();
+window.addEventListener("hashchange", updateCurrentSection);
+
 function setMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
   menu.setAttribute("aria-label", open ? "Închide meniul" : "Deschide meniul");
