@@ -17,3 +17,16 @@ document.addEventListener("keydown", event => {
     menu.focus();
   }
 });
+
+const header = document.querySelector(".header");
+const utilityBar = document.querySelector(".utility");
+
+if (header && utilityBar && "IntersectionObserver" in window) {
+  const updateHeader = bottom => header.classList.toggle("is-stuck", bottom <= 0);
+  updateHeader(utilityBar.getBoundingClientRect().bottom);
+
+  const utilityObserver = new IntersectionObserver(([entry]) => {
+    updateHeader(entry.boundingClientRect.bottom);
+  });
+  utilityObserver.observe(utilityBar);
+}

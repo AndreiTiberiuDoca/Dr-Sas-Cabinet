@@ -10,9 +10,12 @@
   --pale: #c5dafa;
   --serif: "Playfair Display", Georgia, serif;
   --sans: Poppins, system-ui, sans-serif;
+  --nav-height: 5.375rem;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --lift-shadow: 0 .75rem 1.65rem #1023431f;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 1rem); }
 body { margin: 0; background: white; color: var(--ink); font: 1rem/1.5 var(--sans); }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
@@ -28,15 +31,40 @@ svg { display: block; flex-shrink: 0; }
 .skip:focus { transform: none; }
 .utility { padding-block: .48rem; background: var(--navy); color: white; font-size: .8125rem; font-weight: 500; }
 .utility a:hover { text-decoration: underline; }
-.header { background: var(--paper); position: relative; z-index: 2; }
-.nav-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; min-height: 5.375rem; }
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--paper);
+  box-shadow: 0 1px 0 transparent;
+  transition: background-color .25s ease, box-shadow .25s ease;
+}
+.header.is-stuck {
+  background: white;
+  box-shadow: 0 1px 0 var(--line), 0 .4rem 1.25rem #10234314;
+}
+.nav-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; min-height: var(--nav-height); }
 .brand { display: inline-flex; gap: .625rem; align-items: center; width: fit-content; font: 600 1.32rem/1.12 var(--serif); white-space: nowrap; }
 .brand small { display: block; margin-top: .22rem; color: var(--muted); font: 500 .6rem/1.2 var(--sans); letter-spacing: .075em; text-transform: uppercase; }
 .nav-row nav { display: flex; flex-wrap: wrap; gap: clamp(.85rem, 2vw, 1.75rem); font-size: .9rem; font-weight: 600; }
-.nav-row nav a:hover, .nav-row nav a[aria-current="page"] { color: var(--blue); text-decoration: underline; text-underline-offset: .25em; }
+.nav-row nav a { position: relative; width: fit-content; transition: color .18s ease; }
+.nav-row nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -.3rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .24s var(--ease-out);
+}
+.nav-row nav a:is(:hover, :focus-visible, [aria-current="page"]) { color: var(--blue); }
+.nav-row nav a:is(:hover, :focus-visible, [aria-current="page"])::after { transform: scaleX(1); }
 .nav-call { justify-self: end; }
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.125rem; padding: .7rem .92rem; border: 1px solid transparent; border-radius: .75rem; background: var(--blue); color: white; text-align: center; font-size: .9rem; font-weight: 600; line-height: 1.25; transition: background-color .15s ease; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.125rem; padding: .7rem .92rem; border: 1px solid transparent; border-radius: .75rem; background: var(--blue); color: white; text-align: center; font-size: .9rem; font-weight: 600; line-height: 1.25; transition: background-color .18s ease, transform .22s var(--ease-out), box-shadow .22s ease; }
 .button:hover { background: #10366f; }
+.button:active { transform: translateY(1px) scale(.98); }
 .outline { background: var(--soft); border-color: var(--blue); color: var(--blue); }
 .outline:hover, .light:hover { background: #d3e2f9; }
 .light { background: white; color: var(--blue); }
@@ -49,8 +77,15 @@ svg { display: block; flex-shrink: 0; }
 .intro { max-width: 46ch; margin-top: .9rem; font-size: clamp(1rem, 1.2vw, 1.125rem); }
 .hero-copy .intro { max-width: 41ch; }
 .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .95rem; }
+.hero-media, .clinic-media { overflow: hidden; border-radius: 2rem; background: var(--soft); }
 .hero-media { position: relative; height: clamp(24rem, 37.2vw, 33.44rem); }
-.hero-media img, .clinic-photo { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2rem; background: var(--soft); }
+.hero-media img, .clinic-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .65s var(--ease-out);
+}
 .hero-caption { position: absolute; bottom: 1.5rem; left: 1rem; display: inline-flex; align-items: center; gap: .6rem; width: min(16.25rem, calc(100% - 2rem)); min-height: 3rem; padding: .5rem .85rem; border-radius: .7rem; background: white; color: var(--blue); font-size: .85rem; font-weight: 600; }
 .hero-caption:hover { background: var(--paper); }
 .quick, .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
@@ -90,26 +125,65 @@ footer { padding: 1.05rem 0; color: var(--pale); font-size: .8rem; }
 .inner-grid { grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; }
 .inner-grid h1 { font-size: clamp(3rem, 5.6vw, 5rem); letter-spacing: -.035em; }
 .inner-grid .intro { max-width: 57ch; }
-.clinic-photo { width: clamp(19rem, 30.25vw, 27.25rem); height: clamp(19rem, 28.2vw, 25.4rem); }
+.clinic-media { width: clamp(19rem, 30.25vw, 27.25rem); height: clamp(19rem, 28.2vw, 25.4rem); }
 .hero-icon { display: grid; place-items: center; width: 6.75rem; height: 6.75rem; background: var(--blue); color: white; border-radius: 1.5rem; }
 .hero-icon svg { width: 3.5rem; height: 3.5rem; }
 
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { transform: translateY(-2px); box-shadow: var(--lift-shadow); }
+  .button:active { transform: translateY(1px) scale(.98); box-shadow: none; }
+  .card, .contact-panel, .quick .info-row, .reviews-panel {
+    transition: transform .26s var(--ease-out), box-shadow .26s ease, border-color .26s ease, background-color .26s ease;
+  }
+  .card:hover, .contact-panel:hover, .quick .info-row:hover, .reviews-panel:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--lift-shadow);
+  }
+  .card:hover, .quick .info-row:hover { border-color: var(--line-strong); }
+  .tile-icon { transition: transform .26s var(--ease-out), background-color .26s ease; }
+  .card:hover .tile-icon { transform: scale(1.08); background: #d3e2f9; }
+  .hero-media:hover img, .clinic-media:hover img { transform: scale(1.045); }
+}
+
 @media (max-width: 820px) {
+  :root { --nav-height: 5rem; }
   .wrap { width: calc(100% - 2.5rem); }
-  .nav-row { grid-template-columns: 1fr auto; min-height: 5rem; }
+  .nav-row { grid-template-columns: 1fr auto; min-height: var(--nav-height); }
   .nav-call { display: none; }
   .nav-row nav { grid-column: 1 / -1; padding-bottom: .75rem; }
   .js .menu { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; margin-right: -.55rem; border: 0; border-radius: .5rem; background: transparent; color: var(--ink); cursor: pointer; }
-  .js .nav-row nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); padding: .5rem 1.25rem 1rem; box-shadow: 0 .7rem 1rem #1023431f; }
-  .js .menu[aria-expanded="true"] + nav { display: flex; }
+  .js .nav-row nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    gap: 0;
+    max-height: calc(100dvh - var(--nav-height) - 5rem);
+    overflow: auto;
+    background: white;
+    padding: .5rem 1.25rem 1rem;
+    box-shadow: 0 .7rem 1rem #1023431f;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-.4rem);
+    transition: opacity .2s ease, transform .24s var(--ease-out), visibility 0s linear .24s;
+  }
+  .js .menu[aria-expanded="true"] + nav {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
+  }
   .nav-row nav a { padding-block: .65rem; }
+  .nav-row nav a::after { bottom: .45rem; }
   .hero-grid, .quick, .cards, .inner-grid { grid-template-columns: 1fr; }
   .hero { padding: 1.45rem 0; }
   .hero h1 { font-size: clamp(2.48rem, 12.8vw, 4.8rem); }
   .hero-media { height: clamp(17rem, 82vw, 27rem); }
-  .hero-media img, .clinic-photo { border-radius: 1.4rem; }
+  .hero-media, .clinic-media { border-radius: 1.4rem; }
   .quick { gap: .5rem; margin-top: 1.5rem; }
-  .clinic-photo { width: 100%; height: clamp(17rem, 75vw, 24rem); }
+  .clinic-media { width: 100%; height: clamp(17rem, 75vw, 24rem); }
   .inner-grid { gap: 1.5rem; }
   .hero-icon { width: 4rem; height: 4rem; border-radius: 1rem; }
   .hero-icon svg { width: 2rem; height: 2rem; }
@@ -121,6 +195,10 @@ footer { padding: 1.05rem 0; color: var(--pale); font-size: .8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .button { transition: none; }
+  .header, .nav-row nav a, .nav-row nav a::after, .button, .card, .contact-panel,
+  .quick .info-row, .reviews-panel, .tile-icon, .hero-media img, .clinic-photo,
+  .js .nav-row nav { transition: none; }
+  .button:is(:hover, :active), .card:hover, .contact-panel:hover, .quick .info-row:hover,
+  .reviews-panel:hover, .card:hover .tile-icon, .hero-media:hover img,
+  .clinic-media:hover img, .js .nav-row nav { transform: none; }
 }
-
