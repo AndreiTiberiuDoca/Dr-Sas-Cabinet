@@ -208,16 +208,54 @@ svg { display: block; flex-shrink: 0; }
 .card .button, .soft .intro + .button, .wrap > h2 + .button { margin-top: .8rem; }
 .home #servicii .cards .card { min-height: 13.94rem; }
 .home #servicii .card p { max-width: 30ch; }
-.review-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  margin-top: 1.5rem;
+.review-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: .75rem 1rem;
 }
-.review-card, .review-more {
+.review-controls:not([hidden]) { display: flex; gap: .5rem; }
+.review-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: white;
+  color: var(--blue);
+  cursor: pointer;
+}
+.review-arrow[aria-disabled="true"] { opacity: .48; cursor: default; }
+.review-arrow:not([aria-disabled="true"]):hover { background: var(--soft); border-color: var(--blue); }
+.review-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2rem) / 3);
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-block: .25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.js .review-grid { scrollbar-width: none; }
+.review-grid:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 1.25rem; }
+.review-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: .9rem;
   margin: 0;
+  scroll-snap-align: start;
+}
+.review-link { margin-top: 1.25rem; }
+@media (max-width: 1000px) {
+  .review-grid { grid-auto-columns: calc((100% - 1rem) / 2); }
+}
+@media (max-width: 640px) {
+  .review-grid { grid-auto-columns: 100%; }
 }
 .review-stars { color: #885900; letter-spacing: .16em; font-size: 1.075rem; line-height: 1; }
 .review-card blockquote { margin: 0; }
@@ -241,8 +279,6 @@ svg { display: block; flex-shrink: 0; }
   color: var(--blue);
   font-size: .7rem;
 }
-.review-more { justify-content: center; }
-.review-more .button { margin-top: 0; }
 .google-reviews:not([hidden]) {
   display: block;
   margin-top: 1.15rem;

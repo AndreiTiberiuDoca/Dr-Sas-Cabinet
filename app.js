@@ -75,3 +75,29 @@ if (header && utilityBar && "IntersectionObserver" in window) {
   });
   utilityObserver.observe(utilityBar);
 }
+
+const reviewTrack = document.querySelector("#review-track");
+const reviewControls = document.querySelector(".review-controls");
+const [previousReview, nextReview] = reviewControls.querySelectorAll("button");
+const [firstReview, secondReview] = reviewTrack.children;
+
+function updateReviewControls() {
+  const end = reviewTrack.scrollWidth - reviewTrack.clientWidth;
+  previousReview.setAttribute("aria-disabled", String(reviewTrack.scrollLeft <= 1));
+  nextReview.setAttribute("aria-disabled", String(reviewTrack.scrollLeft >= end - 1));
+}
+
+function moveReview(event, direction) {
+  if (event.currentTarget.getAttribute("aria-disabled") === "true") return;
+  const step = secondReview.getBoundingClientRect().left - firstReview.getBoundingClientRect().left;
+  reviewTrack.scrollBy({left: direction * step, behavior: "instant"});
+  updateReviewControls();
+}
+
+previousReview.addEventListener("click", event => moveReview(event, -1));
+nextReview.addEventListener("click", event => moveReview(event, 1));
+reviewTrack.addEventListener("scroll", updateReviewControls, {passive: true});
+window.addEventListener("resize", updateReviewControls);
+window.addEventListener("load", updateReviewControls);
+reviewControls.hidden = false;
+updateReviewControls();

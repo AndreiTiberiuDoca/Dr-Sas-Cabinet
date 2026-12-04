@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&amp;family=Poppins:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=14">
-  <script defer src="app.js?v=6"></script>
+  <link rel="stylesheet" href="style.css?v=15">
+  <script defer src="app.js?v=7"></script>
   <script defer src="google-reviews.js"></script>
 </head>
 <body class="home">
@@ -88,8 +88,14 @@
 <section class="section" id="recenzii">
   <div class="wrap">
     <p class="eyebrow">Recenzii Google</p>
-    <h2>Ce spun pacienții</h2>
-    <div class="cards review-grid">
+    <div class="review-heading">
+      <h2 id="review-title">Ce spun pacienții</h2>
+      <div class="review-controls" hidden>
+        <button class="review-arrow" type="button" aria-controls="review-track" aria-label="Recenzia precedentă" aria-disabled="true"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
+        <button class="review-arrow" type="button" aria-controls="review-track" aria-label="Recenzia următoare"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="review-grid" id="review-track" role="region" aria-labelledby="review-title" tabindex="0">
       <figure class="card review-card">
         <span class="review-stars" role="img" aria-label="5 din 5 stele">★★★★★</span>
         <blockquote><p>„O experiență excelentă! O recomand cu toată încrederea pe doamna doctor Sas Oana. A dat dovadă de mult profesionalism, răbdare și atenție la detalii.”</p></blockquote>
@@ -115,11 +121,8 @@
         <blockquote><p>„Am fost primit cu multă amabilitate și profesionalism, chiar și la o oră târzie. Doamna asistentă a fost foarte drăguță, răbdătoare și atentă, m-a făcut să mă simt în siguranță.”</p></blockquote>
         <figcaption class="review-author"><span aria-hidden="true">SA</span>Simion Angela</figcaption>
       </figure>
-      <div class="card review-more">
-        <h3>Mai multe recenzii pe Google</h3>
-        <a class="button outline" href="https://www.google.com/maps/place/Urgente+Stomatologice+Oradea+Dr+Sas+Oana/@47.0676471,21.9034693,18.41z/data=!4m9!1m2!2m1!1sStr+Alexandru+Cazaban+nr+51A!3m5!1s0x4746487c32af4129:0x9aad8de01bb7a7fb!8m2!3d47.067709!4d21.9039531!16s%2Fg%2F11bt_jjk8d" target="_blank" rel="noopener">Vezi recenziile pe Google</a>
-      </div>
     </div>
+    <div class="review-link"><a class="button outline" href="https://www.google.com/maps/place/Urgente+Stomatologice+Oradea+Dr+Sas+Oana/@47.0676471,21.9034693,18.41z/data=!4m9!1m2!2m1!1sStr+Alexandru+Cazaban+nr+51A!3m5!1s0x4746487c32af4129:0x9aad8de01bb7a7fb!8m2!3d47.067709!4d21.9039531!16s%2Fg%2F11bt_jjk8d" target="_blank" rel="noopener">Vezi recenziile pe Google</a></div>
   <div class="google-reviews" data-google-maps-key="" hidden>
     <gmp-place-details>
       <gmp-place-details-place-request place="ChIJKUGvMnxIRkcR-6e3G-CNrZo"></gmp-place-details-place-request>
