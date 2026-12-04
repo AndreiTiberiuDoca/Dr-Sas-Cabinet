@@ -2,24 +2,51 @@ const menu = document.querySelector(".menu");
 const navigation = document.querySelector("#navigatie");
 document.documentElement.classList.add("js");
 
-const sectionLinks = navigation.querySelectorAll('a[href^="#"]');
-const sectionAliases = { "#cabinet": "#prima-vizita", "#program": "#contact" };
+const header = document.querySelector(".header");
+const progress = header.querySelector(".nav-progress");
+const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')].map(link => ({
+  link,
+  section: document.getElementById(link.hash.slice(1))
+}));
+let currentLink = navigation.querySelector('[aria-current="location"]');
+let scrollFrame = 0;
 
-function updateCurrentSection() {
-  const hash = window.location.hash;
-  const section = sectionAliases[hash] || hash || "#acasa";
+function updateScrollNavigation() {
+  scrollFrame = 0;
+  const root = document.documentElement;
+  const scrollDistance = Math.max(0, root.scrollHeight - root.clientHeight);
+  const position = Math.max(0, window.scrollY);
+  const atBottom = scrollDistance > 0 && position >= scrollDistance - 1;
+  const fraction = atBottom ? 1 : scrollDistance ? Math.min(position / scrollDistance, 1) : 0;
+  progress.style.setProperty("--reading-progress", String(fraction));
 
-  for (const link of sectionLinks) {
-    if (link.hash === section) {
-      link.setAttribute("aria-current", "location");
-    } else {
-      link.removeAttribute("aria-current");
-    }
+  const activationLine = header.getBoundingClientRect().bottom + 24;
+  let activeLink = sectionLinks[0].link;
+  for (const {link, section} of sectionLinks) {
+    if (section.getBoundingClientRect().top <= activationLine) activeLink = link;
+  }
+  if (atBottom) activeLink = sectionLinks[sectionLinks.length - 1].link;
+
+  if (activeLink !== currentLink) {
+    currentLink?.removeAttribute("aria-current");
+    activeLink.setAttribute("aria-current", "location");
+    currentLink = activeLink;
   }
 }
 
-updateCurrentSection();
-window.addEventListener("hashchange", updateCurrentSection);
+function scheduleScrollNavigation() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollNavigation);
+}
+
+window.addEventListener("scroll", scheduleScrollNavigation, {passive: true});
+window.addEventListener("resize", scheduleScrollNavigation);
+window.addEventListener("load", scheduleScrollNavigation);
+window.addEventListener("pageshow", scheduleScrollNavigation);
+if ("ResizeObserver" in window) {
+  const sizeObserver = new ResizeObserver(scheduleScrollNavigation);
+  sizeObserver.observe(document.body);
+}
+updateScrollNavigation();
 
 function setMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
@@ -37,7 +64,6 @@ document.addEventListener("keydown", event => {
   }
 });
 
-const header = document.querySelector(".header");
 const utilityBar = document.querySelector(".utility");
 
 if (header && utilityBar && "IntersectionObserver" in window) {

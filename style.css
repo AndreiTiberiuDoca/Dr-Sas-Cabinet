@@ -43,6 +43,23 @@ svg { display: block; flex-shrink: 0; }
   box-shadow: 0 1px 0 transparent;
   transition: background-color .25s ease, box-shadow .25s ease;
 }
+.nav-progress {
+  display: none;
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--line);
+  pointer-events: none;
+}
+.js .nav-progress { display: block; }
+.nav-progress::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left center;
+}
 .header.is-stuck {
   background: white;
   box-shadow: 0 1px 0 var(--line), 0 .4rem 1.25rem #10234314;
